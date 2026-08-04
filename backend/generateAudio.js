@@ -37,8 +37,8 @@ const generateAudio = (text, filename) => {
 
 
 const WORDS = [
-  // 'elephant',
-  // 'bird',
+  'elephant',
+  'bird',
   'apple',
   'cat',
   'dog'
@@ -54,15 +54,15 @@ const SENTENCES = [
 ];
 
 // 🔤 generate A–Z letters
-// const generateAlphabet = async () => {
-//   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const generateAlphabet = async () => {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-//   for (const letter of letters) {
-//     await generateAudio(letter, letter.toLowerCase());
-//   }
+  for (const letter of letters) {
+    await generateAudio(letter, letter.toLowerCase());
+  }
 
-//   console.log('🔤 A–Z completed');
-// };
+  console.log('🔤 A–Z completed');
+};
 
 
 const generateWords = async () => {
@@ -88,7 +88,7 @@ const run = async () => {
   try {
     console.log('🚀 Generating audio...\n');
 
-    // await generateAlphabet();
+    await generateAlphabet();
     await generateWords();
     await generateSentences(); 
 
