@@ -6,9 +6,17 @@ import { errorHandler, notFoundHandler } from './middlewares/errorMiddleware.js'
 
 const app = express();
 
+const allowedOrigins = env.corsOrigin.split(',');
+
 app.use(
   cors({
-    origin: env.corsOrigin,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     credentials: true
   })
 );
